@@ -1,0 +1,86 @@
+# ============================================================
+# Black Settings - Code Formatter
+# ============================================================
+[tool.black]
+line-length = 119
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.venv
+  | venv
+  | migrations
+  | alembic
+  | __pycache__
+)/
+'''
+skip-string-normalization = false
+preview = true
+
+# ============================================================
+# isort Settings - Import Sorter
+# ============================================================
+[tool.isort]
+profile = "black"
+line_length = 119
+skip_gitignore = false
+skip = [".venv", "venv", "migrations", "alembic", "__pycache__"]
+
+known_first_party = [
+    "core",
+    "config",
+    "account",
+    "todo",
+    "common",
+    "dependencies",
+]
+
+# ============================================================
+# Ruff Settings - Fast Linter & Formatter
+# ============================================================
+[tool.ruff]
+line-length = 119
+target-version = "py312"
+exclude = [
+    ".venv",
+    "venv",
+    "migrations",
+    "alembic",
+    "__pycache__",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "ASYNC",# flake8-async 
+]
+ignore = [
+    "E501",  
+    "B008",  
+    "B904",
+    "F403",
+    "F405",
+    "SIM102",
+    "F401",  
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# ============================================================
+# autoflake Settings - Remove Unused Imports
+# ============================================================
+[tool.autoflake]
+remove-all-unused-imports = false
+remove-unused-variables = true
+remove-duplicate-keys = true
+expand-star-imports = false

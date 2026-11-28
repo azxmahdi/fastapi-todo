@@ -1,0 +1,7 @@
+postgres/*
+venv/*
+envs/*/fastapi/.env
+envs/*/postgres/.env
+migrations/__pycache__/
+migrations/versions/__pycache__/
+*.pyc
